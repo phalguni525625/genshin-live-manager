@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Genshin Live Manager</title>
+<style>
+  :root { --bg:#0f1419; --card:#1a2129; --fg:#e6edf3; --muted:#8b98a5; --accent:#5e81ac; --ok:#a3be8c; --warn:#d08770; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:20px 28px; border-bottom:1px solid #2a333d; display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:20px; margin:0; font-weight:600; }
+  .badge { font-size:12px; padding:2px 8px; border-radius:10px; background:#2a333d; color:var(--muted); }
+  main { max-width:960px; margin:0 auto; padding:28px; display:grid; gap:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid #2a333d; border-radius:12px; padding:18px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 12px; }
+  .kv { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #222b34; font-size:14px; }
+  .kv:last-child { border-bottom:none; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .muted { color:var(--muted); }
+  button { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:8px; cursor:pointer; font-size:14px; }
+  button:hover { filter:brightness(1.1); }
+  .actions { display:flex; gap:12px; flex-wrap:wrap; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { text-align:left; padding:8px; border-bottom:1px solid #222b34; }
+  th { color:var(--muted); font-weight:500; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Genshin Live Manager</h1>
+  <span class="badge" id="healthBadge">checking…</span>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h2>System</h2>
+      <div class="kv"><span>OBS WebSocket</span><span id="obs">—</span></div>
+      <div class="kv"><span>YouTube</span><span id="yt">—</span></div>
+      <div class="kv"><span>Telegram</span><span id="tg">—</span></div>
+      <div class="kv"><span>Free disk</span><span id="disk">—</span></div>
+    </div>
+    <div class="card">
+      <h2>Stream</h2>
+      <div class="kv"><span>Live</span><span id="live">—</span></div>
+      <div class="kv"><span>Recording</span><span id="rec">—</span></div>
+      <div class="kv"><span>Pending approvals</span><span id="appr">—</span></div>
+    </div>
+    <div class="card">
+      <h2>Donation panel</h2>
+      <div class="kv"><span>Status</span><span id="donation">—</span></div>
+      <div class="kv"><span>QR asset</span><span id="qr" class="muted">placeholder</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Actions</h2>
+    <div class="actions">
+      <button onclick="location.href='/docs'">Open API docs</button>
+      <button onclick="refresh()">Refresh</button>
+    </div>
+    <p class="muted" style="font-size:13px;margin-top:14px;">
+      Going live requires explicit approval. No public broadcast starts automatically.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Recent broadcasts</h2>
+    <table><thead><tr><th>Title</th><th>Privacy</th><th>Status</th><th>Created</th></tr></thead>
+    <tbody id="bcast"></tbody></table>
+  </div>
+</main>
+<script>
+async function j(u){ const r = await fetch(u); return r.json(); }
+function mark(id, val, ok){ const e=document.getElementById(id); e.textContent=val; e.className = ok?'ok':'warn'; }
+async function refresh(){
+  try {
+    const h = await j('/api/health');
+    document.getElementById('healthBadge').textContent = h.status;
+    mark('obs', h.obs_configured?'configured':'not set', h.obs_configured);
+    mark('yt', h.youtube_authorized?'authorized':'not set', h.youtube_authorized);
+    mark('tg', h.telegram_enabled?'enabled':'local-only', h.telegram_enabled);
+    mark('disk', (h.free_disk_gb??'?')+' GB'+(h.low_disk?' (LOW)':''), !h.low_disk);
+    mark('donation', h.donation_panel_enabled?'enabled':'disabled', h.donation_panel_enabled);
+    const s = await j('/api/status');
+    mark('live', s.live_broadcasts, s.live_broadcasts===0);
+    mark('rec', s.active_recordings, true);
+    mark('appr', s.pending_approvals, s.pending_approvals===0);
+    const b = await j('/api/broadcasts');
+    document.getElementById('bcast').innerHTML = b.map(x=>
+      `<tr><td>${x.title}</td><td>${x.privacy}</td><td>${x.status}</td><td class="muted">${(x.created_at||'').slice(0,19).replace('T',' ')}</td></tr>`
+    ).join('') || '<tr><td colspan="4" class="muted">No broadcasts yet.</td></tr>';
+  } catch(e){ document.getElementById('healthBadge').textContent='error'; }
+}
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

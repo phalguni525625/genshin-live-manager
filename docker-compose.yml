@@ -1,0 +1,13 @@
+services:
+  manager:
+    build: .
+    container_name: genshin-live-manager
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+      - ./assets:/app/assets
+    restart: unless-stopped

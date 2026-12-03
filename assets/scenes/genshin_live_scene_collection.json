@@ -1,0 +1,209 @@
+{
+  "current_scene": "Starting Soon",
+  "scene_order": [
+    {
+      "name": "Starting Soon",
+      "id": "scene",
+      "uuid": "starting_soon",
+      "settings": {
+        "items": [
+          {
+            "name": "Starting Soon Background",
+            "source_uuid": "starting_soon_bg",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Starting Soon Background",
+          "type": "color_source_v2",
+          "settings": {
+            "color": 4278190080,
+            "width": 1280,
+            "height": 720
+          },
+          "id": "color_source_v2",
+          "uuid": "starting_soon_bg"
+        }
+      ]
+    },
+    {
+      "name": "Gameplay",
+      "id": "scene",
+      "uuid": "gameplay",
+      "settings": {
+        "items": [
+          {
+            "name": "Gameplay Background",
+            "source_uuid": "gameplay_bg",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          },
+          {
+            "name": "Overlay",
+            "source_uuid": "gameplay_overlay",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Gameplay Background",
+          "type": "color_source_v2",
+          "settings": {
+            "color": 4278190080,
+            "width": 1280,
+            "height": 720
+          },
+          "id": "color_source_v2",
+          "uuid": "gameplay_bg"
+        },
+        {
+          "name": "Overlay",
+          "type": "image_source",
+          "settings": {
+            "file": "C:/yt live/genshin-live-manager/assets/overlays/overlay_720p_preview.png",
+            "unload": false
+          },
+          "id": "image_source",
+          "uuid": "gameplay_overlay"
+        }
+      ]
+    },
+    {
+      "name": "BRB",
+      "id": "scene",
+      "uuid": "brb",
+      "settings": {
+        "items": [
+          {
+            "name": "BRB Background",
+            "source_uuid": "brb_bg",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "BRB Background",
+          "type": "color_source_v2",
+          "settings": {
+            "color": 4278190080,
+            "width": 1280,
+            "height": 720
+          },
+          "id": "color_source_v2",
+          "uuid": "brb_bg"
+        }
+      ]
+    },
+    {
+      "name": "Stream Ending",
+      "id": "scene",
+      "uuid": "stream_ending",
+      "settings": {
+        "items": [
+          {
+            "name": "Stream Ending Background",
+            "source_uuid": "stream_ending_bg",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Stream Ending Background",
+          "type": "color_source_v2",
+          "settings": {
+            "color": 4278190080,
+            "width": 1280,
+            "height": 720
+          },
+          "id": "color_source_v2",
+          "uuid": "stream_ending_bg"
+        }
+      ]
+    },
+    {
+      "name": "Recovery",
+      "id": "scene",
+      "uuid": "recovery",
+      "settings": {
+        "items": [
+          {
+            "name": "Recovery Background",
+            "source_uuid": "recovery_bg",
+            "visible": true,
+            "pos": {
+              "x": 0,
+              "y": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "name": "Recovery Background",
+          "type": "color_source_v2",
+          "settings": {
+            "color": 4278190080,
+            "width": 1280,
+            "height": 720
+          },
+          "id": "color_source_v2",
+          "uuid": "recovery_bg"
+        }
+      ]
+    }
+  ],
+  "modules": [],
+  "sources": [],
+  "version": 2,
+  "preview": {
+    "enabled": false
+  }
+}
